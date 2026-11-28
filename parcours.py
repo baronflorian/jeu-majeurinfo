@@ -31,7 +31,7 @@ def voisins(plateau, x, y):
 
 def construire_graphe(plateau):
     """Transforme le plateau en graphe : chaque clé correspond a une case et ses valeurs sont la liste des cases voisines ou on peut aller.
-    Le graphe sert notament a trouver le plus court chemin entre 2 destination dans A_star"""
+    le graphe sert notament a trouver le plus court chemin dans A_star"""
     graphe = {}
     for y, ligne in enumerate(plateau):
         for x, case in enumerate(ligne):

@@ -173,7 +173,7 @@ def tour_ordi(ordi, joueur, graphe, carte_joueur, joueur_passe=False):
             degats = valeur.degat_elements[carte_joueur]
             ordi.vie -= degats
             joueur.lulu += degats
-            print(f"\nTon attaque inflige {degats} dégâts au Dark Magician.")
+            print(f"\nTu attaque avec {carte_joueur} et tu inflige {degats} dégâts au Dark Magician.")
             if not ordi.est_vivant():
                 return False
 
@@ -313,9 +313,10 @@ def main():
             # Annuler le déplacement ramène au menu en conservant l'état du soin.
             destination = demander_direction()
             if destination is not None:
+                print("Tu te déplaces.")
                 break
 
-        if action == "q":
+        if action == "q":              #permet de quitter la partie 
             print("À bientôt !")
             return
 
@@ -339,8 +340,14 @@ def main():
                 joueur.protege = False
             elif carte_ordi is not None or carte_joueur is not None:
                 resoudre_attaque_joueur(ordi, joueur, carte_joueur, carte_ordi)
-        elif tour_ordi(ordi, joueur, graphe, carte_joueur, action == "p"):
-            afficher_plateau()
+            elif carte_joueur is not None:
+                degats = valeur.degat_elements[carte_joueur]
+                ordi.vie -= degats
+                joueur.lulu += degats
+                print(f"\nTon attaque inflige {degats} dégâts au Dark Magician.")
+
+        elif tour_ordi(ordi, joueur, graphe, carte_joueur, action == "p"):  #on execute le tour de l'ordi dans le cas ou il joue en 2eme et on regarde si le joueur a passé son tour car dans ce cas sa carte vaut None
+            afficher_plateau()                                              #renvoie True si l'ordi écrase le joueur et False sinon
             print("Le Dark Magician t'a écrasé. Tu perds...")
             return
 
